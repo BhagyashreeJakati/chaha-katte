@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a2e12">
+<title>Chaha Katte</title>
+<style>
+:root{--bg:#fbf3e4;--card:#fffaf0;--ink:#3b1f10;--muted:#7a5a46;--clay:#d85a30;--deep:#7a2e12;--gold:#f2b441;--line:#ecd9bd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Kannada","Nirmala UI",sans-serif;line-height:1.5}
+header{background:var(--deep);color:#fdf1dc;padding:28px 16px 24px;text-align:center;position:relative}
+header h1{margin:0;font-size:2rem;letter-spacing:.5px}
+.kn-name{font-size:1.15rem;color:var(--gold);margin-top:2px}
+header p{margin:8px 0 0;font-size:1rem}
+.lang{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.lang button{border:1px solid #fdf1dc;background:transparent;color:#fdf1dc;border-radius:999px;padding:6px 12px;font-size:.85rem;cursor:pointer;min-height:36px}
+.lang button.on{background:#fdf1dc;color:var(--deep);font-weight:700}
+.awning{height:14px;background:repeating-linear-gradient(90deg,#ef9f27 0 28px,#faeeda 28px 56px)}
+main{max-width:560px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h2{margin:0 0 8px;font-size:1.1rem;color:var(--deep)}
+.card p{margin:6px 0}
+.big{font-size:1.25rem;font-weight:700}
+.muted{color:var(--muted)}
+.hl{outline:3px solid var(--gold)}
+.btn{display:block;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--clay);color:#fff;font-size:1rem;font-weight:600;padding:12px;text-align:center;text-decoration:none;cursor:pointer;margin-top:10px;font-family:inherit}
+.btn.alt{background:#fff;color:var(--deep);border:2px solid var(--clay)}
+.menu{list-style:none;margin:0;padding:0}
+.menu li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.menu li:last-child{border-bottom:0}
+.menu b{white-space:nowrap}
+.stars{display:flex;gap:6px;margin-top:6px}
+.star{flex:1;min-height:52px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:1.6rem;color:#c9b8a2;cursor:pointer}
+.star.on{color:var(--gold);background:#fff4d6}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:1rem;font-family:inherit;margin-top:8px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:10px auto}
+.cell{aspect-ratio:1;border:2px solid var(--line);background:#fff;border-radius:12px;font-size:2rem;cursor:pointer}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.stamp{width:34px;height:34px;border-radius:50%;border:2px dashed var(--clay);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.stamp.on{background:var(--clay);border-style:solid;color:#fff}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:8px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="lang"><button id="lang-en" type="button">EN</button><button id="lang-kn" type="button">ಕನ್ನಡ</button></div>
+  <h1 id="name"></h1>
+  <div class="kn-name" id="name-kn"></div>
+  <p id="tagline"></p>
+</header>
+<div class="awning"></div>
+<noscript><p style="padding:16px">Please turn on JavaScript to see the menu.</p></noscript>
+<main>
+  <section class="card" id="card-chai" style="order:1">
+    <h2 data-i18n="chaiTitle"></h2>
+    <div id="chai"></div>
+  </section>
+
+  <section class="card" id="card-menu" style="order:2">
+    <h2 data-i18n="menuTitle"></h2>
+    <ul class="menu" id="menu"></ul>
+  </section>
+
+  <section class="card" id="card-surprise" style="order:3">
+    <h2 data-i18n="surpriseTitle"></h2>
+    <p class="big" id="surprise"></p>
+    <p class="muted" id="treat"></p>
+  </section>
+
+  <section class="card" id="card-share" style="order:4">
+    <h2 data-i18n="shareTitle"></h2>
+    <p data-i18n="shareText"></p>
+    <p class="big" id="hashtag"></p>
+    <a class="btn" id="insta" data-i18n="shareBtn"></a>
+    <button class="btn alt" id="copytag" type="button" data-i18n="copyTag"></button>
+  </section>
+
+  <section class="card" id="card-game" style="order:5">
+    <h2 data-i18n="gameTitle"></h2>
+    <p data-i18n="gameText"></p>
+    <div class="board" id="board"></div>
+    <p class="big" id="status" style="text-align:center"></p>
+    <button class="btn alt" id="reset" type="button" data-i18n="gameReset"></button>
+  </section>
+
+  <section class="card" id="card-rate" style="order:6">
+    <h2 data-i18n="rateTitle"></h2>
+    <p data-i18n="rateText"></p>
+    <div class="stars" id="stars"></div>
+    <div id="rate-result"></div>
+  </section>
+
+  <section class="card" id="card-loyalty" style="order:7">
+    <h2 data-i18n="loyaltyTitle"></h2>
+    <p data-i18n="loyaltyText"></p>
+    <div class="stamps" id="stamps"></div>
+    <p class="big" id="stamp-msg"></p>
+    <button class="btn alt" id="stamp-btn" type="button"></button>
+  </section>
+
+  <section class="card" id="card-order" style="order:8">
+    <h2 data-i18n="orderTitle"></h2>
+    <p data-i18n="orderText"></p>
+    <a class="btn" id="wa" data-i18n="orderBtn"></a>
+  </section>
+
+  <section class="card" id="card-find" style="order:9">
+    <h2 data-i18n="findTitle"></h2>
+    <p id="timings"></p>
+    <a class="btn alt" id="map" data-i18n="mapBtn"></a>
+  </section>
+
+  <section class="card" id="card-story" style="order:10">
+    <h2 data-i18n="storyTitle"></h2>
+    <p id="story"></p>
+  </section>
+</main>
+<footer id="footer"></footer>
+
+<script>
+/* ============ EDIT THIS PART ============ */
+const CONFIG = {
+  name: "Chaha Katte",
+  nameKn: "ಚಹಾ ಕಟ್ಟೆ",
+  tagline: { en: "Tea, snacks and good company", kn: "ಚಹಾ, ತಿಂಡಿ ಮತ್ತು ಒಳ್ಳೆಯ ಮಾತುಕತೆ" },
+  hashtag: "#ChahaKatte",
+  instagram: "your_handle",                              // Instagram username, no @
+  whatsapp: "91XXXXXXXXXX",                              // country code + number, no + or spaces
+  googleReview: "https://g.page/r/YOUR_REVIEW_LINK",     // your Google review link
+  maps: "https://maps.google.com/?q=YOUR+LOCATION",      // your Google Maps link
+  timings: { en: "Open daily, 4:00 pm to 9:00 pm", kn: "ಪ್ರತಿದಿನ ಸಂಜೆ 4:00 ರಿಂದ ರಾತ್ರಿ 9:00 ರವರೆಗೆ" },
+  staffPin: "1234",                                      // change this before you print anything
+  scanLogUrl: "https://script.google.com/macros/s/AKfycbxjFo_gPo5xj4oaaIHRu1TR-faNtIhss8uI7JDFpYPbRiiMjRaH3JH8nx-J6eNOT6Fvug/exec",                    // optional: Google Apps Script web app URL that counts scans
+  treat: { en: "", kn: "" },                             // optional, e.g. "Show this screen for a free biscuit"
+  story: {
+    en: "We make every cup fresh with local ingredients and simple recipes. Come sit on our katte, sip slowly, and stay a while.",
+    kn: "ಸ್ಥಳೀಯ ಪದಾರ್ಥಗಳು ಮತ್ತು ಸರಳ ಪಾಕವಿಧಾನಗಳಿಂದ ಪ್ರತಿ ಕಪ್ ಚಹಾವನ್ನು ತಾಜಾ ಆಗಿ ತಯಾರಿಸುತ್ತೇವೆ. ನಮ್ಮ ಕಟ್ಟೆಯ ಮೇಲೆ ಕುಳಿತು, ನಿಧಾನವಾಗಿ ಕುಡಿಯಿರಿ."
+  },
+  // Sample prices. Replace with your real ones.
+  menu: [
+    { en: "Masala chai", kn: "ಮಸಾಲಾ ಚಹಾ", price: 10 },
+    { en: "Ginger tea", kn: "ಶುಂಠಿ ಚಹಾ", price: 12 },
+    { en: "Jaggery tea", kn: "ಬೆಲ್ಲದ ಚಹಾ", price: 15 },
+    { en: "Kashaya (herbal)", kn: "ಕಷಾಯ", price: 15 },
+    { en: "Ragi malt", kn: "ರಾಗಿ ಮಾಲ್ಟ್", price: 20 },
+    { en: "Mirchi bajji", kn: "ಮಿರ್ಚಿ ಬಜ್ಜಿ", price: 20 },
+    { en: "Jowar rotti with chutney", kn: "ಜೋಳದ ರೊಟ್ಟಿ ಚಟ್ನಿ", price: 30 }
+  ],
+  // Chai of the day, one for each weekday starting Sunday.
+  specials: [
+    { en: "Cardamom-saffron chai", kn: "ಏಲಕ್ಕಿ ಕೇಸರಿ ಚಹಾ", note: { en: "Cardamom and saffron, slow-brewed", kn: "ಏಲಕ್ಕಿ ಮತ್ತು ಕೇಸರಿ, ನಿಧಾನವಾಗಿ ಕುದಿಸಿದ್ದು" } },
+    { en: "Ginger-tulsi chai", kn: "ಶುಂಠಿ ತುಳಸಿ ಚಹಾ", note: { en: "Fresh ginger and tulsi", kn: "ತಾಜಾ ಶುಂಠಿ ಮತ್ತು ತುಳಸಿ" } },
+    { en: "Jaggery chai", kn: "ಬೆಲ್ಲದ ಚಹಾ", note: { en: "Sweetened with jaggery", kn: "ಬೆಲ್ಲದಿಂದ ಸಿಹಿ ಮಾಡಿದ್ದು" } },
+    { en: "Extra kadak masala chai", kn: "ಕಡಕ್ ಮಸಾಲಾ ಚಹಾ", note: { en: "Strong and bold", kn: "ಗಟ್ಟಿ ಮತ್ತು ಕಡಕ್" } },
+    { en: "Kashaya", kn: "ಕಷಾಯ", note: { en: "Warm herbal decoction", kn: "ಬಿಸಿ ಗಿಡಮೂಲಿಕೆ ಕಷಾಯ" } },
+    { en: "Rose chai", kn: "ಗುಲಾಬಿ ಚಹಾ", note: { en: "Light and floral", kn: "ಹಗುರ ಮತ್ತು ಹೂವಿನ ಪರಿಮಳ" } },
+    { en: "Ragi malt", kn: "ರಾಗಿ ಮಾಲ್ಟ್", note: { en: "Warm and filling", kn: "ಬೆಚ್ಚಗೆ ಮತ್ತು ಹೊಟ್ಟೆ ತುಂಬುವಂತದ್ದು" } }
+  ],
+  // Shown on the cup-base QR page. One per day. Add a "kn" line to any of them if you like.
+  surprises: [
+    { en: "Today's mood: chill. Sip slowly and let the stress cool down." },
+    { en: "Fun fact: after water, tea is one of the most widely drunk drinks in the world." },
+    { en: "Kindness challenge: tell someone nearby one thing you liked about their day." },
+    { en: "Pause. Breathe in the steam. Breathe out the hurry." },
+    { en: "Challenge: keep your phone face down until your cup is empty." },
+    { en: "Quick question for the bench: tea or coffee? Ask the person next to you!" },
+    { en: "Plan one small thing to look forward to today. Even a good snack counts." },
+    { en: "A good chat is the best snack with tea." }
+  ]
+};
+/* ============ END OF EDIT PART ============ */
+
+const I18N = {
+  en: {
+    chaiTitle: "Today's chai", menuTitle: "Menu", surpriseTitle: "Your cup's surprise",
+    shareTitle: "Snap and share", shareText: "Take a photo at our cup frame, post it and tag us.",
+    shareBtn: "Open Instagram", copyTag: "Copy hashtag", copied: "Copied!",
+    gameTitle: "Play while you sip", gameText: "Two players take turns. Get three in a row to win.",
+    gameReset: "Play again", turn: "Turn:", win: "Winner:", draw: "It's a draw!",
+    rateTitle: "Rate us", rateText: "How was your chai today?",
+    thanksHigh: "Thank you! Would you leave us a Google review?", reviewBtn: "Write a Google review",
+    thanksLow: "Thanks for telling us. How can we do better?", feedbackPh: "Write your suggestion",
+    sendWA: "Send on WhatsApp",
+    loyaltyTitle: "Stamp card", loyaltyText: "Collect 10 stamps and your next tea is free.",
+    staffStamp: "Staff: add a stamp", resetCard: "Staff: reset card", stampsDone: "Free tea earned! Show this to the staff.",
+    pinPrompt: "Staff PIN", wrongPin: "Wrong PIN",
+    orderTitle: "Pre-orders", orderText: "Planning a party or a big order? Message us on WhatsApp.", orderBtn: "Order on WhatsApp",
+    findTitle: "Find us", mapBtn: "Open in Google Maps", storyTitle: "Our story"
+  },
+  kn: {
+    chaiTitle: "ಇಂದಿನ ಚಹಾ", menuTitle: "ಮೆನು", surpriseTitle: "ನಿಮ್ಮ ಕಪ್‌ನ ಸರ್ಪ್ರೈಸ್",
+    shareTitle: "ಫೋಟೋ ತೆಗೆದು ಹಂಚಿಕೊಳ್ಳಿ", shareText: "ನಮ್ಮ ಕಪ್ ಫ್ರೇಮ್‌ನಲ್ಲಿ ಫೋಟೋ ತೆಗೆದು, ಪೋಸ್ಟ್ ಮಾಡಿ ನಮ್ಮನ್ನು ಟ್ಯಾಗ್ ಮಾಡಿ.",
+    shareBtn: "ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್ ತೆರೆಯಿರಿ", copyTag: "ಹ್ಯಾಶ್‌ಟ್ಯಾಗ್ ನಕಲಿಸಿ", copied: "ನಕಲಿಸಲಾಗಿದೆ!",
+    gameTitle: "ಚಹಾ ಕುಡಿಯುತ್ತಾ ಆಟ ಆಡಿ", gameText: "ಇಬ್ಬರು ಸರದಿಯಂತೆ ಆಡಿ. ಸತತ ಮೂರು ಬಂದರೆ ಗೆಲುವು.",
+    gameReset: "ಮತ್ತೆ ಆಡಿ", turn: "ಸರದಿ:", win: "ಗೆದ್ದವರು:", draw: "ಡ್ರಾ!",
+    rateTitle: "ನಮ್ಮನ್ನು ರೇಟ್ ಮಾಡಿ", rateText: "ಇವತ್ತಿನ ಚಹಾ ಹೇಗಿತ್ತು?",
+    thanksHigh: "ಧನ್ಯವಾದಗಳು! ಗೂಗಲ್‌ನಲ್ಲಿ ವಿಮರ್ಶೆ ಬರೆಯುತ್ತೀರಾ?", reviewBtn: "ಗೂಗಲ್ ವಿಮರ್ಶೆ ಬರೆಯಿರಿ",
+    thanksLow: "ಹೇಳಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ನಾವು ಹೇಗೆ ಉತ್ತಮಗೊಳಿಸಬಹುದು?", feedbackPh: "ನಿಮ್ಮ ಸಲಹೆ ಬರೆಯಿರಿ",
+    sendWA: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ",
+    loyaltyTitle: "ಸ್ಟ್ಯಾಂಪ್ ಕಾರ್ಡ್", loyaltyText: "10 ಸ್ಟ್ಯಾಂಪ್‌ಗಳಿಗೆ ಒಂದು ಚಹಾ ಉಚಿತ.",
+    staffStamp: "ಸಿಬ್ಬಂದಿ: ಸ್ಟ್ಯಾಂಪ್ ಹಾಕಿ", resetCard: "ಸಿಬ್ಬಂದಿ: ಕಾರ್ಡ್ ಮರುಹೊಂದಿಸಿ", stampsDone: "ಉಚಿತ ಚಹಾ ಸಿಕ್ಕಿದೆ! ಸಿಬ್ಬಂದಿಗೆ ತೋರಿಸಿ.",
+    pinPrompt: "ಸಿಬ್ಬಂದಿ ಪಿನ್ ನಮೂದಿಸಿ", wrongPin: "ತಪ್ಪು ಪಿನ್",
+    orderTitle: "ಮುಂಗಡ ಆರ್ಡರ್", orderText: "ಪಾರ್ಟಿ ಅಥವಾ ದೊಡ್ಡ ಆರ್ಡರ್‌ಗಳಿಗೆ ವಾಟ್ಸಾಪ್ ಮಾಡಿ.", orderBtn: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ",
+    findTitle: "ನಮ್ಮನ್ನು ಹುಡುಕಿ", mapBtn: "ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ", storyTitle: "ನಮ್ಮ ಕಥೆ"
+  },
+  kn_treat: ""
+};
+
+const $ = s => document.querySelector(s);
+let lang = "en";
+try { const l = localStorage.getItem("lang"); if (l === "en" || l === "kn") lang = l; } catch (e) {}
+const src = new URLSearchParams(location.search).get("src") || "";
+
+function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || ""; }
+function pick(o) { return (o && (o[lang] || o.en)) || ""; }
+function configured(v) { return !!v && !/YOUR|XXXX|your_handle/.test(v); }
+function setLink(el, url, isConfigured) {
+  el.href = url; el.target = "_blank"; el.rel = "noopener";
+  el.onclick = function (e) { if (!isConfigured) { e.preventDefault(); alert("Add this link in the CONFIG section first."); } };
+}
+
+/* ----- tic-tac-toe ----- */
+const SYM = { X: "\u2615", O: "\uD83C\uDF43" };
+const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let board = Array(9).fill(""), turn = "X", over = false, winner = "";
+function checkWin() {
+  for (const [a, b, c] of LINES) if (board[a] && board[a] === board[b] && board[a] === board[c]) return board[a];
+  return board.every(Boolean) ? "draw" : "";
+}
+function renderStatus() {
+  const s = $("#status");
+  s.textContent = over ? (winner === "draw" ? t("draw") : t("win") + " " + SYM[winner]) : t("turn") + " " + SYM[turn];
+}
+function drawBoard() {
+  const el = $("#board"); el.innerHTML = "";
+  board.forEach((v, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "cell"; b.textContent = v ? SYM[v] : "";
+    b.setAttribute("aria-label", "Cell " + (i + 1));
+    b.onclick = () => play(i);
+    el.appendChild(b);
+  });
+  renderStatus();
+}
+function play(i) {
+  if (over || board[i]) return;
+  board[i] = turn;
+  const w = checkWin();
+  if (w) { over = true; winner = w; } else { turn = turn === "X" ? "O" : "X"; }
+  drawBoard();
+}
+$("#reset").onclick = () => { board = Array(9).fill(""); turn = "X"; over = false; winner = ""; drawBoard(); };
+
+/* ----- rating ----- */
+let rated = 0;
+function renderRating() {
+  const el = $("#stars"); el.innerHTML = "";
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "\u2605"; b.className = "star" + (i <= rated ? " on" : "");
+    b.setAttribute("aria-label", i + " out of 5");
+    b.onclick = () => { rated = i; renderRating(); };
+    el.appendChild(b);
+  }
+  const r = $("#rate-result");
+  if (!rated) { r.innerHTML = ""; return; }
+  if (rated >= 4) {
+    r.innerHTML = '<p>' + t("thanksHigh") + '</p><a class="btn" id="review">' + t("reviewBtn") + '</a>';
+    setLink($("#review"), CONFIG.googleReview, configured(CONFIG.googleReview));
+  } else {
+    r.innerHTML = '<p>' + t("thanksLow") + '</p><textarea id="fb" placeholder="' + t("feedbackPh") + '"></textarea><button class="btn" id="sendfb" type="button">' + t("sendWA") + '</button>';
+    $("#sendfb").onclick = () => {
+      if (!configured(CONFIG.whatsapp)) { alert("Add your WhatsApp number in the CONFIG section first."); return; }
+      const msg = "Feedback (" + rated + "/5): " + $("#fb").value;
+      window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank");
+    };
+  }
+}
+
+/* ----- stamp card (stored on this phone only) ----- */
+let stamps = 0;
+try { stamps = parseInt(localStorage.getItem("stamps") || "0", 10) || 0; } catch (e) {}
+function saveStamps() { try { localStorage.setItem("stamps", String(stamps)); } catch (e) {} }
+function renderStamps() {
+  const el = $("#stamps"); el.innerHTML = "";
+  for (let i = 0; i < 10; i++) {
+    const d = document.createElement("div");
+    d.className = "stamp" + (i < stamps ? " on" : "");
+    d.textContent = i < stamps ? "\u2713" : "";
+    el.appendChild(d);
+  }
+  $("#stamp-msg").textContent = stamps >= 10 ? t("stampsDone") : "";
+  $("#stamp-btn").textContent = stamps >= 10 ? t("resetCard") : t("staffStamp");
+}
+$("#stamp-btn").onclick = () => {
+  const pin = prompt(t("pinPrompt"));
+  if (pin === null) return;
+  if (pin !== CONFIG.staffPin) { alert(t("wrongPin")); return; }
+  stamps = stamps >= 10 ? 0 : stamps + 1;
+  saveStamps(); renderStamps();
+};
+
+/* ----- hashtag copy ----- */
+$("#copytag").onclick = async () => {
+  try { await navigator.clipboard.writeText(CONFIG.hashtag); } catch (e) {}
+  const b = $("#copytag"); b.textContent = t("copied");
+  setTimeout(() => { b.textContent = t("copyTag"); }, 1500);
+};
+
+/* ----- render everything for the current language ----- */
+function renderAll() {
+  document.documentElement.lang = lang;
+  document.title = CONFIG.name;
+  $("#name").textContent = CONFIG.name;
+  $("#name-kn").textContent = CONFIG.nameKn;
+  $("#tagline").textContent = pick(CONFIG.tagline);
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $("#lang-en").classList.toggle("on", lang === "en");
+  $("#lang-kn").classList.toggle("on", lang === "kn");
+
+  const d = CONFIG.specials[new Date().getDay()];
+  $("#chai").innerHTML = '<p class="big">' + pick(d) + '</p><p class="muted">' + pick(d.note) + '</p>';
+  $("#menu").innerHTML = CONFIG.menu.map(m => '<li><span>' + pick(m) + '</span><b>\u20B9' + m.price + '</b></li>').join("");
+
+  const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+  $("#surprise").textContent = pick(CONFIG.surprises[dayOfYear % CONFIG.surprises.length]);
+  const treat = pick(CONFIG.treat);
+  $("#treat").textContent = treat;
+  $("#treat").style.display = treat ? "block" : "none";
+
+  $("#hashtag").textContent = CONFIG.hashtag;
+  setLink($("#insta"), "https://instagram.com/" + CONFIG.instagram, configured(CONFIG.instagram));
+  setLink($("#wa"), "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Hello " + CONFIG.name + "!"), configured(CONFIG.whatsapp));
+  setLink($("#map"), CONFIG.maps, configured(CONFIG.maps));
+  $("#timings").textContent = pick(CONFIG.timings);
+  $("#story").textContent = pick(CONFIG.story);
+  $("#footer").textContent = CONFIG.name;
+
+  renderStatus(); renderRating(); renderStamps();
+}
+$("#lang-en").onclick = () => { lang = "en"; try { localStorage.setItem("lang", lang); } catch (e) {} renderAll(); };
+$("#lang-kn").onclick = () => { lang = "kn"; try { localStorage.setItem("lang", lang); } catch (e) {} renderAll(); };
+
+/* ----- ?src= decides which card comes first ----- */
+const FIRST = { cup: "card-surprise", photo: "card-share", table: "card-game" };
+if (FIRST[src]) { const c = document.getElementById(FIRST[src]); c.style.order = "-1"; c.classList.add("hl"); }
+
+/* ----- scan counter: one log line per QR per browser session ----- */
+(function logScan() {
+  if (!configured(CONFIG.scanLogUrl)) return;
+  const tag = src || "direct";
+  try { if (sessionStorage.getItem("logged_" + tag)) return; sessionStorage.setItem("logged_" + tag, "1"); } catch (e) {}
+  try {
+    fetch(CONFIG.scanLogUrl, { method: "POST", mode: "no-cors", body: JSON.stringify({ src: tag, lang: lang }) });
+  } catch (e) {}
+})();
+
+drawBoard();
+renderAll();
+</script>
+</body>
+</html>
